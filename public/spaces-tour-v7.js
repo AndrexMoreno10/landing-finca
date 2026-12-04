@@ -66,7 +66,7 @@
     },
     parking: {
       number: '05',
-      image: '/assets/spaces/parking.jpg',
+      image: '/assets/spaces/parking.jpg?v=2',
       video: '/assets/spaces/videos/parking.mp4?v=2',
       title: { es: 'Parqueadero', en: 'Parking' },
       description: {

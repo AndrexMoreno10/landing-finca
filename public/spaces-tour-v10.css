@@ -219,7 +219,7 @@
 .space-card[data-space-id="living"] > img { object-position: center 53%; }
 .space-card[data-space-id="bedrooms"] > img { object-position: center 63%; }
 .space-card[data-space-id="games"] > img { object-position: center 64%; }
-.space-card[data-space-id="parking"] > img { object-position: center 66%; }
+.space-card[data-space-id="parking"] > img { object-position: center 45%; }
 .space-card[data-space-id="barbecue"] > img { object-position: center 48%; }
 
 .space-card::after {
