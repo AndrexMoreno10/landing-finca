@@ -67,7 +67,7 @@
     parking: {
       number: '05',
       image: '/assets/spaces/parking.jpg',
-      video: '/assets/spaces/videos/parking.mp4',
+      video: '/assets/spaces/videos/parking.mp4?v=2',
       title: { es: 'Parqueadero', en: 'Parking' },
       description: {
         es: 'Espacio de parqueadero junto al chalet, con una llegada directa a la casa.',
