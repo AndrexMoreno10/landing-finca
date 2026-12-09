@@ -22,7 +22,7 @@
     pool: {
       number: '01',
       image: '/assets/spaces/covers/pool.webp',
-      video: '/assets/spaces/videos/pool.mp4',
+      video: '/assets/spaces/videos/pool.mp4?v=2',
       tone: 'exterior',
       title: { es: 'Piscina y terraza', en: 'Pool and terrace' },
       description: {
