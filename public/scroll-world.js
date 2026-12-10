@@ -65,6 +65,7 @@
 
 function mountScrollWorld(container, config) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const entryHero = container.previousElementSibling?.classList.contains('hero') ? container.previousElementSibling : null;
   // Phone detection. `coarse` is captured once (input type doesn't change mid-session);
   // the ≤860px query is read live via isMobile() so a desktop resize/DevTools toggle
   // switches sources and seek behaviour without a reload.
@@ -223,10 +224,23 @@ function mountScrollWorld(container, config) {
   function read() {
     const y = (window.scrollY || window.pageYOffset) - trackTop;
     const fade = CROSSFADE * vh;
-    const before = y < -1;
+    const entryDistance = 0.4 * vh;
+    const entry = clamp((y + entryDistance) / entryDistance);
+    const before = y < -entryDistance;
+    const entering = !before && y < 0;
     const exited = y > totalW * vh + vh * 0.35;
     container.classList.toggle('is-before', before);
+    container.classList.toggle('is-entering', entering);
     container.classList.toggle('is-exited', exited);
+    container.style.setProperty('--sw-entry-opacity', entry.toFixed(3));
+    container.style.setProperty('--sw-entry-shift', `${((1 - entry) * 8).toFixed(2)}vh`);
+    container.style.setProperty('--sw-entry-blur', `${((1 - entry) * 5).toFixed(2)}px`);
+    if (entryHero) {
+      entryHero.style.setProperty('--hero-exit-scale', (1 + entry * 0.045).toFixed(4));
+      entryHero.style.setProperty('--hero-exit-light', (1 - entry * 0.38).toFixed(3));
+      entryHero.style.setProperty('--hero-exit-blur', reduce ? '0px' : `${(entry * 2.5).toFixed(2)}px`);
+      entryHero.style.setProperty('--hero-copy-opacity', (1 - entry).toFixed(3));
+    }
     let ci = 0;
     for (let i = 0; i < NSEG; i++) if (y >= SEGMENTS[i].start) ci = i;
 
@@ -419,6 +433,8 @@ function injectCSS() {
   @keyframes sw-wheel{0%{opacity:0;top:6px}40%{opacity:1}100%{opacity:0;top:17px}}
   .sw-track{position:relative;z-index:1;width:100%;pointer-events:none;}
   .sw-root :is(.sw-sky,.sw-scrollbar,.sw-topbar,.sw-stage,.sw-copylayer,.sw-route,.sw-hint){transition:opacity .28s ease,visibility 0s linear .28s;}
+  .sw-root.is-entering :is(.sw-sky,.sw-stage,.sw-copylayer,.sw-route,.sw-hint){opacity:var(--sw-entry-opacity)!important;visibility:visible;}
+  .sw-root.is-entering .sw-stage{transform:translate3d(0,var(--sw-entry-shift),0);filter:blur(var(--sw-entry-blur));}
   .sw-root:is(.is-before,.is-exited) :is(.sw-sky,.sw-scrollbar,.sw-topbar,.sw-stage,.sw-copylayer,.sw-route,.sw-hint){opacity:0!important;visibility:hidden;pointer-events:none;}
   @media (max-width:860px){
     .sw-nav{display:none;}
@@ -443,7 +459,7 @@ function injectCSS() {
     .sw-route__dot{width:28px;height:28px;}
     .sw-btn{padding:15px 26px;}
   }
-  @media (prefers-reduced-motion:reduce){ .sw-hint i::after{animation:none;} .sw-pt{display:none;} }
+  @media (prefers-reduced-motion:reduce){ .sw-hint i::after{animation:none;} .sw-pt{display:none;} .sw-root.is-entering .sw-stage{transform:none;filter:none;} }
   `;
   // Wrap in a cascade layer so the page's own theme tokens (unlayered
   // :root / .sw-root { --sw-bg / --sw-ink / --sw-accent … }) always win over

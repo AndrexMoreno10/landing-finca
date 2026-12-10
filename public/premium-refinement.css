@@ -555,8 +555,16 @@ footer .brand { font-family: var(--premium-display); }
   --sw-font-display: "Newsreader", Georgia, serif;
   --sw-font-body: "Hanken Grotesk", sans-serif;
   position: relative;
-  background: #160f0b;
+  margin-top: -50svh;
+  background: transparent;
 }
+.hero--legacy .hero-slides {
+  transform: scale(var(--hero-exit-scale,1));
+  filter: brightness(var(--hero-exit-light,1)) blur(var(--hero-exit-blur,0px));
+  transform-origin: center 62%;
+  will-change: transform,filter;
+}
+.hero--legacy .hero-content { opacity: var(--hero-copy-opacity,1); }
 .landing-world .sw-topbar { display: none; }
 .landing-world .sw-particles { display: none; }
 .landing-world .sw-sky { background: #160f0b; }
@@ -613,6 +621,7 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-chat::before { animation: none; }
+  .hero--legacy .hero-slides { transform: none; filter: brightness(var(--hero-exit-light,1)); }
 }
 
 /* Compact moving facts ribbon. */
