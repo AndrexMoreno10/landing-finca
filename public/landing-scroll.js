@@ -27,8 +27,8 @@ mountScrollWorld(document.getElementById('recorrido'), {
       body: 'Camas para alojar al grupo completo, hasta 26 personas.'
     },
     {
-      id: 'banos', label: 'Baños', still: '/assets/spaces/bathroom.jpg?v=1',
-      clip: '/assets/spaces/videos/bathroom.mp4?v=1', clipMobile: '/assets/spaces/videos/bathroom-mobile.mp4?v=1',
+      id: 'banos', label: 'Baños', still: '/assets/spaces/bathroom.jpg?v=2',
+      clip: '/assets/spaces/videos/bathroom.mp4?v=2', clipMobile: '/assets/spaces/videos/bathroom-mobile.mp4?v=2',
       accent: '#f2a65a', scroll: 1.55,
       eyebrow: 'Al lado de las habitaciones', title: 'Baños amplios',
       body: 'Seis baños para que un grupo grande esté cómodo.'
