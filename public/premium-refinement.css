@@ -508,6 +508,43 @@ footer .brand { font-family: var(--premium-display); }
   #experiencias .experience-stats .capacity-icon { width: 28px; height: 28px; }
 }
 
+/* The former directory is replaced by the dedicated scroll-controlled tour. */
+.spaces-tour--removed { display: none; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-content .hero-tour-cta {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 22px;
+  border: 1px solid #fff8ef9c;
+  border-radius: 999px;
+  background: #160f0b9c;
+  color: #fff8ef;
+  font: 700 14px/1 var(--premium-body);
+  box-shadow: 0 8px 24px #10090542;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.hero-content .hero-tour-cta:hover { transform: translateY(-2px); border-color: #ffc078; background: #21150fd9; }
+.hero-content .hero-tour-cta:focus-visible { outline: 3px solid #fff8ef; outline-offset: 4px; }
+.hero-content .hero-tour-cta svg { width: 17px; height: 17px; }
+@media (max-width: 720px) {
+  .hero-actions { gap: 9px; }
+  .hero-content .hero-cta,
+  .hero-content .hero-tour-cta { min-height: 48px; padding-inline: 17px; font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-content .hero-cta,
+  .hero-content .hero-tour-cta { width: 100%; padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-content .hero-tour-cta { transition: none; }
+}
+
 /* Compact moving facts ribbon. */
 #experiencias.amenities {
   position: relative;
