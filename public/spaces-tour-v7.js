@@ -44,7 +44,7 @@
     },
     bedrooms: {
       number: '03',
-      image: '/assets/spaces/bedrooms.jpg',
+      image: '/assets/spaces/bedrooms.jpg?v=2',
       video: '/assets/spaces/videos/bedrooms.mp4?v=3',
       title: { es: 'Habitaciones', en: 'Bedrooms' },
       description: {
