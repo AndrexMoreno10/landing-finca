@@ -1000,3 +1000,487 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
   #experiencias .experience-stats > div { min-width: 112px; min-height: 56px; grid-template-columns: 30px auto; padding: 6px 11px; }
   #experiencias .experience-stats .capacity-icon { width: 28px; height: 28px; }
 }
+
+/* Reservation clarity: stronger calendar contrast and a decisive stay summary. */
+.calendar-panel {
+  background: #fff8ef;
+  color: #39261b;
+}
+
+.calendar-panel .calendar-toolbar {
+  border-bottom-color: #d8c3af;
+}
+
+.calendar-panel .calendar-toolbar > div,
+.calendar-panel .calendar-month h3 {
+  color: #39261b;
+  font-weight: 750;
+}
+
+.calendar-panel .calendar-toolbar button {
+  border-color: #a98162;
+  background: #fffdf9;
+  color: #5d3218;
+}
+
+.calendar-panel .calendar-toolbar button:hover:not(:disabled) {
+  border-color: #9d501c;
+  background: #9d501c;
+  color: #fff;
+}
+
+.calendar-panel .date-step {
+  border-color: #a98162;
+  background: #fffdf9;
+}
+
+.calendar-panel .date-step-number {
+  background: #f2dfcd;
+  color: #57331f;
+}
+
+.calendar-panel .date-step-copy strong {
+  color: #824415;
+}
+
+.calendar-panel .date-step-copy span {
+  color: #4b382c;
+}
+
+.calendar-panel .date-step.is-current,
+.calendar-panel .date-step.is-complete {
+  border-color: #bd6827;
+  background: #fff0df;
+  box-shadow: 0 0 0 2px #bd68271a;
+}
+
+.calendar-panel .date-step.is-current .date-step-number,
+.calendar-panel .date-step.is-complete .date-step-number {
+  background: #bd6827;
+  color: #fff;
+}
+
+.calendar-panel .date-step.is-current .date-step-copy strong,
+.calendar-panel .date-step.is-complete .date-step-copy strong,
+.calendar-panel .date-step.is-complete .date-step-copy span {
+  color: #6f3510;
+}
+
+.calendar-panel .date-step-arrow,
+.calendar-panel .calendar-weekday {
+  color: #765d49;
+}
+
+.calendar-panel .calendar-day {
+  color: #5d4a3b;
+}
+
+.calendar-panel .calendar-day.is-available {
+  background: #f8dfc3;
+  color: #6b3610;
+}
+
+.calendar-panel .calendar-day.is-available:not(:disabled):hover {
+  border-color: #a85218;
+  background: #edbd8a;
+  color: #3c210f;
+}
+
+.calendar-panel .calendar-day.is-today {
+  border-color: #9d501c;
+}
+
+.calendar-panel .calendar-day.is-occupied {
+  background: #e9dfd5;
+  color: #75685d;
+}
+
+.calendar-panel .calendar-day:disabled:not(.is-occupied) {
+  color: #96887c;
+}
+
+.calendar-panel .calendar-day.is-selected,
+.calendar-panel .calendar-day.is-between {
+  border-color: #9d501c;
+  background: #b85f20;
+  color: #fff;
+  box-shadow: 0 5px 16px #7d3c1730;
+}
+
+.calendar-panel .calendar-legend {
+  border-top-color: #d8c3af;
+}
+
+.calendar-panel .calendar-legend > span {
+  color: #5d4a3b;
+}
+
+.calendar-panel .legend-dot.available-dot {
+  border-color: #c78a56;
+  background: #f8dfc3;
+}
+
+.calendar-panel .legend-dot.occupied-dot {
+  border-color: #b9aa9d;
+  background: #e9dfd5;
+}
+
+.calendar-panel .legend-dot.selected-dot {
+  border-color: #9d501c;
+  background: #b85f20;
+}
+
+.calendar-panel .calendar-selection {
+  background: #352219;
+  color: #fff8ef;
+}
+
+.calendar-panel .selection-summary strong,
+.calendar-panel .calendar-selection .button {
+  color: #fff8ef;
+}
+
+.calendar-panel .calendar-selection .button:disabled {
+  border-color: #745746;
+  background: #5d4436;
+  color: #bca99b;
+  opacity: 1;
+}
+
+.calendar-panel .selection-summary > span {
+  color: #ddc9b8;
+}
+
+.calendar-panel .calendar-selection .button {
+  border-color: #f3a85c;
+  background: #e78f3e;
+  color: #21140e;
+}
+
+#availability #reservar .reservation-card {
+  padding: clamp(22px, 4vw, 34px);
+  border-color: #69452f;
+  background: #21150f;
+}
+
+#availability #reservar .reservation-card > h3 {
+  margin-bottom: 5px;
+  font-size: clamp(25px, 3vw, 31px);
+}
+
+#availability #reservar .reservation-card > p {
+  color: #cdbbaa;
+}
+
+#availability .reservation-card .booking-progress {
+  margin-bottom: 30px;
+  padding: 0 2px 15px;
+  border: 0;
+  border-bottom: 1px solid #5d3d2c;
+  border-radius: 0;
+  background: transparent;
+}
+
+#availability .reservation-card .booking-progress > i {
+  background: #69452f;
+}
+
+#availability .reservation-card #stay-fields > legend {
+  margin-bottom: 14px;
+  color: #fff5ea;
+  font-size: 18px;
+}
+
+#availability #stay-fields .stay-dates-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 92px;
+  margin: 0 0 18px;
+  padding: 18px 20px;
+  border-color: #98613a;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #3a2519, #2a1b13);
+  box-shadow: inset 4px 0 0 #e78f3e;
+}
+
+#availability #stay-fields .stay-dates-summary > div {
+  gap: 7px;
+}
+
+#availability #stay-fields .stay-dates-summary > div > span {
+  color: #f3a85c;
+  font-size: 12px;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+#availability #stay-fields .stay-dates-summary strong {
+  color: #fff8ef;
+  font-size: clamp(16px, 2vw, 19px);
+  font-weight: 700;
+}
+
+#availability #stay-fields .stay-dates-summary a {
+  min-height: 44px;
+  padding: 10px 15px;
+  border-color: #b7794e;
+  background: #ffffff08;
+  color: #ffc27f;
+  font-size: 12px;
+}
+
+#availability #stay-fields .stay-dates-summary a:hover {
+  border-color: #f3a85c;
+  background: #e78f3e;
+  color: #21140e;
+}
+
+#availability .guest-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 15px;
+  background: #fff5e9;
+  color: #352219;
+}
+
+#availability .guest-picker-heading {
+  gap: 5px;
+}
+
+#availability .guest-picker-heading > span {
+  color: #352219;
+  font-size: 16px;
+}
+
+#availability .guest-picker-heading small {
+  color: #735b49;
+  font-size: 12px;
+}
+
+#availability .guest-counter {
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px;
+  border: 1px solid #caa887;
+  border-radius: 14px;
+  background: #fffdf9;
+}
+
+#availability .guest-counter button {
+  width: 40px;
+  height: 40px;
+  border-color: #9b6d48;
+  background: #3a2519;
+  color: #fff4e6;
+}
+
+#availability .guest-counter button:hover:not(:disabled) {
+  border-color: #b85f20;
+  background: #b85f20;
+}
+
+#availability .guest-counter output {
+  min-width: 2ch;
+  color: #6f3510;
+  font-size: 26px;
+}
+
+#availability .guest-counter > span {
+  margin-left: -5px;
+  color: #735b49;
+  font-size: 12px;
+}
+
+#availability .reservation-card .quote-panel {
+  margin: 24px 0 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#availability .reservation-card .quote-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 0;
+  border: 0;
+}
+
+#availability .reservation-card .quote-toolbar > span {
+  color: #d4c0af;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+#availability .reservation-card .quote-toolbar .currency-switch {
+  display: flex;
+  width: auto;
+  grid-template-columns: none;
+  padding: 3px;
+  border-color: #69452f;
+  border-radius: 12px;
+  background: #160e0a;
+}
+
+#availability .reservation-card .quote-toolbar .currency-option {
+  min-width: 104px;
+  min-height: 44px;
+  border-radius: 9px;
+}
+
+#availability .reservation-card .quote-toolbar .currency-option.is-active {
+  border-color: #e78f3e;
+  background: #e78f3e;
+  color: #21140e;
+}
+
+#availability .reservation-card .quote-toolbar .currency-option.is-active small {
+  color: #5d3218;
+}
+
+#availability .reservation-card .quote {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #d8c7b7;
+}
+
+#availability .reservation-card .quote .stay-duration {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 7px 11px;
+  border: 1px solid #6b4732;
+  border-radius: 999px;
+  background: #ffffff07;
+  color: #f2b372;
+  font-size: 13px;
+}
+
+#availability .reservation-card .quote .quote-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 11px 2px;
+  border-bottom: 1px solid #4c3224;
+  color: #cdbbaa;
+  font-size: 13px;
+}
+
+#availability .reservation-card .quote .quote-line span:last-child {
+  color: #fff5e9;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+#availability .reservation-card .quote-total {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  margin: 16px 0 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #e78f3e;
+  color: #21140e;
+}
+
+#availability .reservation-card .quote-total > span {
+  display: grid;
+  gap: 4px;
+}
+
+#availability .reservation-card .quote-total b {
+  font-size: 13px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+#availability .reservation-card .quote-total small {
+  margin: 0;
+  color: #613718;
+  font-size: 11px;
+}
+
+#availability .reservation-card .quote-total strong {
+  color: #21140e;
+  font-family: var(--premium-display);
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#availability .reservation-card .quote > small {
+  margin-top: 5px;
+  color: #b9a695;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+#availability .reservation-card #continue-booking {
+  min-height: 56px;
+  border-radius: 12px;
+  background: #f5ede4;
+  color: #24170f;
+  font-size: 15px;
+}
+
+#availability .reservation-card #continue-booking:hover:not(:disabled) {
+  background: #fff;
+}
+
+@media (max-width: 560px) {
+  #availability #stay-fields .stay-dates-summary,
+  #availability .guest-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #availability #stay-fields .stay-dates-summary a {
+    width: 100%;
+  }
+
+  #availability .guest-counter {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #availability .reservation-card .quote-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #availability .reservation-card .quote-toolbar .currency-switch {
+    width: 100%;
+  }
+
+  #availability .reservation-card .quote-toolbar .currency-option {
+    flex: 1;
+    justify-content: center;
+  }
+
+  #availability .reservation-card .quote-total {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 18px;
+  }
+
+  #availability .reservation-card .quote-total strong {
+    white-space: normal;
+  }
+}

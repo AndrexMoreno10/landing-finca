@@ -5,6 +5,12 @@
   const contact = document.querySelector('#contact-step');
   const continueButton = document.querySelector('#continue-booking');
   const quote = document.querySelector('#quote');
+  const dateStateLabel = document.querySelector('.stay-dates-summary > div > span');
+  if (dateStateLabel) {
+    dateStateLabel.dataset.es = 'Tus fechas están listas';
+    dateStateLabel.dataset.en = 'Your dates are ready';
+    dateStateLabel.textContent = document.documentElement.lang === 'en' ? dateStateLabel.dataset.en : dateStateLabel.dataset.es;
+  }
   const t = (es, en) => document.documentElement.lang === 'en' ? en : es;
   const ready = () => Boolean(form.elements.arrival.value && form.elements.departure.value > form.elements.arrival.value && quote.querySelector('strong'));
   const dateLabel = value => new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en-US' : 'es-CO', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
