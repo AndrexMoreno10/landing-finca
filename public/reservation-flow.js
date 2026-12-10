@@ -12,7 +12,7 @@
     dateStateLabel.textContent = document.documentElement.lang === 'en' ? dateStateLabel.dataset.en : dateStateLabel.dataset.es;
   }
   const t = (es, en) => document.documentElement.lang === 'en' ? en : es;
-  const ready = () => Boolean(form.elements.arrival.value && form.elements.departure.value > form.elements.arrival.value && quote.querySelector('strong'));
+  const ready = () => Boolean(form.elements.arrival.value && form.elements.departure.value > form.elements.arrival.value && quote.querySelector('strong') && form.dataset.guestsConfirmed === 'true');
   const dateLabel = value => new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en-US' : 'es-CO', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
   function sync() { continueButton.disabled = !ready(); }
   function updateSummary() {
@@ -34,6 +34,7 @@
   form.elements.arrival.addEventListener('change', sync);
   form.elements.departure.addEventListener('change', sync);
   form.elements.guests.addEventListener('change', sync);
+  form.addEventListener('guestconfirmationchange', sync);
   new MutationObserver(sync).observe(quote, { childList: true, subtree: true, characterData: true });
   continueButton.addEventListener('click', () => {
     if (!ready()) return;

@@ -26,6 +26,23 @@ for (const f of [form]) {
     guests.append(option);
   }
   guests.value = '1';
+  const guestCounter = f.querySelector('.guest-counter');
+  const guestConfirm = document.createElement('button');
+  guestConfirm.type = 'button';
+  guestConfirm.className = 'guest-confirm';
+  guestConfirm.dataset.guestConfirm = '';
+  guestConfirm.dataset.ariaEs = 'Confirmar número de huéspedes';
+  guestConfirm.dataset.ariaEn = 'Confirm number of guests';
+  guestConfirm.setAttribute('aria-label', guestConfirm.dataset.ariaEs);
+  guestConfirm.setAttribute('aria-pressed', 'false');
+  guestConfirm.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span data-es="Confirmar" data-en="Confirm">Confirmar</span>';
+  guestCounter?.append(guestConfirm);
+  const setGuestConfirmed = confirmed => {
+    f.dataset.guestsConfirmed = String(confirmed);
+    guestConfirm.classList.toggle('is-confirmed', confirmed);
+    guestConfirm.setAttribute('aria-pressed', String(confirmed));
+    f.dispatchEvent(new CustomEvent('guestconfirmationchange', { bubbles: true }));
+  };
   f.elements.arrival.min = dateNow();
   f.elements.departure.min = nextDay(dateNow());
   f.elements.arrival.addEventListener('change', () => {
@@ -41,14 +58,17 @@ for (const f of [form]) {
     if (minus) minus.disabled = Number(guests.value) <= 1;
     if (plus) plus.disabled = Number(guests.value) >= 26;
   };
-  guests.addEventListener('change', syncGuestCounter);
+  guests.addEventListener('change', () => { setGuestConfirmed(false); syncGuestCounter(); });
   f.addEventListener('click', event => {
+    const confirm = event.target.closest('[data-guest-confirm]');
+    if (confirm && f.contains(confirm)) { setGuestConfirmed(true); return; }
     const button = event.target.closest('[data-guest-step]');
     if (!button || !f.contains(button)) return;
     guests.value = String(Math.max(1, Math.min(26, Number(guests.value) + Number(button.dataset.guestStep))));
     guests.dispatchEvent(new Event('input', { bubbles: true }));
     guests.dispatchEvent(new Event('change', { bubbles: true }));
   });
+  setGuestConfirmed(false);
   syncGuestCounter();
 }
 function getQuote(){const a=form.elements.arrival.value,d=form.elements.departure.value,g=Number(form.elements.guests.value);if(!a||!d)return null;const nights=(Date.parse(d)-Date.parse(a))/86400000;if(a<dateNow()||nights<1||nights>90||g<1||g>26)throw Error(t('Elige fechas futuras, entre 1 y 90 noches.','Choose future dates, between 1 and 90 nights.'));if(config?.blocks.some(b=>a<b.departure&&d>b.arrival))throw Error(t('Estas fechas no están disponibles. Prueba otro rango.','These dates are unavailable. Try another date range.'));return {arrival:a,departure:d,guests:g,nights,total:nights*1500000+(config?.cleaning||0)};}
@@ -71,7 +91,7 @@ $('#accept-marketing').onclick=()=>{safeSet('marketing-consent','yes');$('#cooki
 function renderNightlyPrice(){const formatted=money(1500000),amount=formatted.replace(/\s+(COP|USD)$/,''),price=$('#availability-nightly-price'),unit=document.createElement('span');unit.className='price-currency';unit.textContent=displayCurrency;price.replaceChildren(document.createTextNode(amount+' '),unit);$('#mobile-price-amount').textContent=formatted;const group=$('#currency-switch');if(group)group.setAttribute('aria-label',t('Moneda de cotización','Quote currency'));}
 function showConfig(){const usd=$('[data-currency="USD"]'),rateMissing=!config?.fx;usd.disabled=rateMissing;usd.title=rateMissing?t('Cargando la tasa de cambio para USD.','Loading USD exchange rate.') : '';$('#currency-attribution').hidden=displayCurrency!=='USD'||rateMissing;document.querySelectorAll('.currency-option').forEach(b=>{b.classList.toggle('is-active',b.dataset.currency===displayCurrency);b.setAttribute('aria-pressed',String(b.dataset.currency===displayCurrency))});renderNightlyPrice();if(config?.fx)$('#availability-nightly-price').title=`${config.fx.source} · ${config.fx.updated}`;if(config.marketplace){$('#marketplace').hidden=false;$('#marketplace').href=config.marketplace}if(config.pixel){if(safeGet('marketing-consent')==='yes')enablePixel();else if(!safeGet('marketing-consent'))$('#cookie-banner').hidden=false;}}
 function loadBrowserExchangeRate(){if(config?.fx||exchangeRateRequest)return exchangeRateRequest;const usd=$('[data-currency="USD"]');usd.title=t('Cargando la tasa de cambio para USD.','Loading USD exchange rate.');exchangeRateRequest=fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Exchange rate unavailable');return response.json()}).then(data=>{const rate=Number(data?.rates?.COP);if(data?.result!=='success'||!Number.isFinite(rate)||rate<=0)throw Error('Exchange rate unavailable');config={...config,fx:{rate,source:'ExchangeRate-API',updated:data.time_last_update_utc}};showConfig();updateQuote()}).catch(()=>{usd.disabled=true;usd.title=t('No se pudo cargar la tasa para USD. Intenta más tarde.','Could not load the USD rate. Try again later.')}).finally(()=>{exchangeRateRequest=null});return exchangeRateRequest;}
-function translate(){document.documentElement.lang=lang;$$(`[data-${lang}]`).forEach(element=>{element.innerHTML=element.getAttribute(`data-${lang}`)});$$('img[data-alt-es],img[data-alt-en]').forEach(image=>{const value=image.getAttribute(`data-alt-${lang}`);if(value)image.alt=value});$('#language').setAttribute('aria-label',t('Cambiar a inglés','Switch to Spanish'));renderNightlyPrice();updateQuote();}
+function translate(){document.documentElement.lang=lang;$$(`[data-${lang}]`).forEach(element=>{element.innerHTML=element.getAttribute(`data-${lang}`)});$$(`[data-aria-${lang}]`).forEach(element=>element.setAttribute('aria-label',element.getAttribute(`data-aria-${lang}`)));$$('img[data-alt-es],img[data-alt-en]').forEach(image=>{const value=image.getAttribute(`data-alt-${lang}`);if(value)image.alt=value});$('#language').setAttribute('aria-label',t('Cambiar a inglés','Switch to Spanish'));renderNightlyPrice();updateQuote();}
 $('#year').textContent=new Date().getFullYear();lang=safeGet('chalet-language')==='en'?'en':'es';translate();
 api('/api/config').then(c=>{config=c;showConfig();updateQuote();if(!c.fx)loadBrowserExchangeRate()}).catch(()=>{toast(t('No pudimos conectar con el servidor. Recarga para enviar solicitudes.','Could not connect to the server. Reload to send requests.'));});
 // Keep the photographic home and the video journey together before booking.
@@ -87,6 +107,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const experience = document.querySelector('#experiencias');
   const group = experience?.querySelector('.section-heading');
   if (experience && group && !experience.querySelector('.experience-ticker__track')) {
+    const stats = group.querySelector('.experience-stats');
+    const routes = [
+      ['Parque del Café', 'Parque del Café', '5'],
+      ['Aeropuerto El Edén', 'El Eden Airport', '25'],
+      ['Armenia', 'Armenia', '20'],
+    ];
+    routes.forEach(([es, en, minutes]) => {
+      const item = document.createElement('div');
+      item.className = 'experience-route-stat';
+      item.innerHTML = `<strong>${minutes}<small>min</small></strong><span data-es="${es}" data-en="${en}">${document.documentElement.lang === 'en' ? en : es}</span>`;
+      stats?.append(item);
+    });
     const track = document.createElement('div');
     const duplicate = group.cloneNode(true);
     track.className = 'experience-ticker__track';

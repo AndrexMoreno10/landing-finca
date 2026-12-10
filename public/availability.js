@@ -17,7 +17,17 @@
   const visibleMonths=()=>1;
   function syncDates(){
     const value=state.arrival&&state.departure?`${summaryDate(state.arrival)} → ${summaryDate(state.departure)}`:state.arrival?`${summaryDate(state.arrival)} · ${t('Ahora elige la salida','Now choose check-out')}`:t('Elige llegada y salida en el calendario','Choose check-in and check-out in the calendar');
-    document.querySelectorAll('[data-selected-range]').forEach(el=>{el.textContent=value;el.classList.toggle('has-selected-dates',Boolean(state.arrival&&state.departure));});
+    document.querySelectorAll('[data-selected-range]').forEach(el=>{
+      const complete=Boolean(state.arrival&&state.departure);
+      if(complete&&el.closest('.stay-dates-summary')){
+        el.innerHTML=`<span class="range-date"><small>${t('Llegada','Check-in')}</small><b>${summaryDate(state.arrival)}</b></span><svg class="range-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg><span class="range-date"><small>${t('Salida','Check-out')}</small><b>${summaryDate(state.departure)}</b></span>`;
+        el.setAttribute('aria-label',value);
+      }else{
+        el.textContent=value;
+        el.removeAttribute('aria-label');
+      }
+      el.classList.toggle('has-selected-dates',complete);
+    });
     [document.querySelector('#quick-form'),document.querySelector('#reservation-form')].forEach(form=>{
       if(!form)return;
       form.elements.arrival.value=state.arrival;
