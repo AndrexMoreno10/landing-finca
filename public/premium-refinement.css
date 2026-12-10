@@ -560,6 +560,7 @@ footer .brand { font-family: var(--premium-display); }
 }
 
 .calendar-disclosure-copy strong {
+  color: #fff4e8;
   font-size: 17px;
   line-height: 1.2;
 }
