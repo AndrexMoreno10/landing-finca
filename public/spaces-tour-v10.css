@@ -463,12 +463,23 @@
   .space-card--barbecue .space-card__copy strong { font-size: clamp(27px, 7vw, 36px); }
   .space-card__copy small { font-size: 11px; }
   .space-card__open { top: 10px; right: 10px; width: 34px; height: 34px; }
-  .space-dialog { width: min(calc((100svh - 20px) * .5625), calc(100vw - 20px)); max-height: calc(100svh - 20px); border-radius: 17px; }
+  .space-dialog {
+    width: calc(100vw - 20px);
+    height: min(calc(100svh - 28px), calc((100vw - 20px) * 1.7778));
+    max-height: calc(100svh - 28px);
+    border-radius: 17px;
+  }
   .space-dialog[open] { display: grid; }
-  .space-dialog__content { padding: 100px 22px 56px; }
+  .space-dialog__visual { height: 100%; aspect-ratio: auto; }
+  .space-dialog__visual > video { object-fit: cover; }
+  .space-dialog__content {
+    padding: 100px 22px 84px;
+    background: linear-gradient(180deg, transparent 0%, transparent 42%, #120b061f 54%, #120b06e8 78%, #120b06fc 100%);
+  }
   .space-dialog__content h3 { margin-bottom: 7px; font-size: clamp(30px, 9vw, 38px); }
-  .space-dialog__content > p:not(.spaces-tour__eyebrow) { font-size: 13px; }
-  .space-dialog__cta { min-height: 44px; margin-top: 14px; }
+  .space-dialog__content > p:not(.spaces-tour__eyebrow) { color: #f5e6d8; font-size: 14px; }
+  .space-dialog__cta { min-height: 46px; margin-top: 14px; padding-inline: 19px; font-size: 14px; }
+  .space-dialog__close { width: 44px; height: 44px; }
 }
 
 @media (max-width: 370px) {
