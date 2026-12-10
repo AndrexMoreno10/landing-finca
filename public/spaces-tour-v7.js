@@ -55,7 +55,7 @@
     },
     games: {
       number: '04',
-      image: '/assets/spaces/covers/games-bolirana.jpg?v=1',
+      image: '/assets/spaces/covers/games.webp',
       video: '/assets/spaces/videos/games.mp4',
       title: { es: 'Zona de juegos', en: 'Games area' },
       description: {
