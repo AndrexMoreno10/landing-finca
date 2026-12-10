@@ -307,6 +307,9 @@ function mountScrollWorld(container, config) {
   }
   window.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true });
   window.addEventListener('touchstart', onFirstGesture, { once: true, passive: true });
+  // Safari can begin momentum scrolling without delivering pointerdown to the page.
+  // Prime on the first scroll as well so the video paints before scrub seeks begin.
+  window.addEventListener('scroll', onFirstGesture, { once: true, passive: true });
 
   // Particles are a per-frame cost we can't afford alongside video scrubbing on a phone.
   seedParticles(particles, reduce || coarse);
