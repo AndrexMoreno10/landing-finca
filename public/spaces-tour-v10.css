@@ -613,14 +613,12 @@
 
 .spaces-directory {
   display: grid;
-  counter-reset: room;
   border-top: 1px solid #f2a65a42;
 }
 
 .spaces-directory .space-card {
-  counter-increment: room;
   display: grid;
-  grid-template-columns: 42px 72px minmax(0, 1fr) 46px;
+  grid-template-columns: 72px minmax(0, 1fr) 46px;
   align-items: center;
   min-height: 94px;
   overflow: visible;
@@ -638,13 +636,7 @@
 }
 
 .spaces-directory .space-card::before {
-  position: static;
-  z-index: auto;
-  content: "0" counter(room);
-  color: #e9b77f;
-  font: 550 12px/1 "Hanken Grotesk", sans-serif;
-  letter-spacing: .08em;
-  grid-column: 1;
+  content: none;
 }
 
 .spaces-directory .space-card::after { content: none; }
@@ -659,7 +651,7 @@
   object-fit: cover;
   object-position: center;
   transform: none;
-  grid-column: 2;
+  grid-column: 1;
 }
 
 .spaces-directory .space-card__copy {
@@ -668,7 +660,7 @@
   gap: 3px;
   min-width: 0;
   padding-right: 12px;
-  grid-column: 3;
+  grid-column: 2;
 }
 
 .spaces-directory .space-card__copy strong,
@@ -691,7 +683,7 @@
   justify-self: end;
   border-color: #f2a65a66;
   background: transparent;
-  grid-column: 4;
+  grid-column: 3;
 }
 
 .spaces-directory .space-card:hover,
