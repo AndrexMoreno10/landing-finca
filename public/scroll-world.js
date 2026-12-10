@@ -204,21 +204,39 @@ function mountScrollWorld(container, config) {
     s.loading = true;
     // Serve the lighter mobile encode on phones when one was provided.
     const url = (isMobile() && s.clipM) ? s.clipM : s.clip;
-    fetch(url).then(r => r.ok ? r.blob() : Promise.reject(new Error('404')))
-      .then(blob => {
+    const attachVideo = src => {
         const v = document.createElement('video');
         v.className = 'sw-scene__video';
         v.muted = true; v.playsInline = true; v.preload = 'auto';
         v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-        v.src = URL.createObjectURL(blob);
+        v.src = src;
         v.addEventListener('loadedmetadata', () => { s.ready = true; read(); });
         // Reveal the video (hide the still poster) only once a real frame has
         // painted — on iOS a seeked-but-never-played muted video stays blank, so
         // hiding the still on metadata alone would flash an empty scene.
-        v.addEventListener('seeked', () => { s.el.classList.add('has-clip'); }, { once: true });
+        v.addEventListener('seeked', () => { s.el.classList.add('has-clip'); });
         v.addEventListener('loadeddata', () => { try { v.pause(); } catch (e) {} if (userReady) primeVideo(v); });
         s.el.appendChild(v); s.video = v; s.hasClip = true;
-      }).catch(() => { s.loading = false; });
+        return v;
+    };
+    // On touch devices create the media element synchronously. This lets the first
+    // user gesture unlock every clip in iOS Safari; async Blob creation happens too
+    // late for that gesture and leaves later scenes stuck on their poster frame.
+    if (isMobile()) {
+      const v = attachVideo(url);
+      fetch(url).then(r => r.ok ? r.blob() : Promise.reject(new Error('404')))
+        .then(blob => {
+          s.ready = false;
+          s.el.classList.remove('has-clip');
+          v.src = URL.createObjectURL(blob);
+          v.load();
+        })
+        .catch(() => { s.loading = false; });
+      return;
+    }
+    fetch(url).then(r => r.ok ? r.blob() : Promise.reject(new Error('404')))
+      .then(blob => attachVideo(URL.createObjectURL(blob)))
+      .catch(() => { s.loading = false; });
   }
 
   function read() {
@@ -320,6 +338,7 @@ function mountScrollWorld(container, config) {
   function onFirstGesture() {
     if (userReady) return;
     userReady = true;
+    if (isMobile()) SEGMENTS.forEach(loadClip);
     SEGMENTS.forEach(s => primeVideo(s.video));
   }
   window.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true });

@@ -34,7 +34,7 @@ mountScrollWorld(document.getElementById('recorrido'), {
       body: 'Seis baños para que un grupo grande esté cómodo.'
     },
     {
-      id: 'piscina', label: 'Piscina', still: '/assets/chalet-piscina.webp',
+      id: 'piscina', label: 'Piscina', still: '/assets/chalet-piscina.webp', stillMobile: '/assets/spaces/pool-mobile.jpg?v=1',
       clip: '/assets/spaces/videos/pool.mp4?v=2', clipMobile: '/assets/spaces/videos/pool-mobile.mp4?v=1',
       accent: '#f2a65a', scroll: 1.7, linger: .2,
       eyebrow: 'Afuera', title: 'Piscina y terraza',

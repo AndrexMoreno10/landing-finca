@@ -578,7 +578,7 @@ footer .brand { font-family: var(--premium-display); }
 .landing-world .sw-copy__title { margin-top: 9px; font-weight: 500; letter-spacing: -.025em; }
 .landing-world .sw-copy__body { margin-top: 13px; color: #f2e7da; max-width: 31ch; line-height: 1.45; }
 .landing-world .sw-copy__tags { display: none; }
-.landing-world .sw-route { top: 54%; }
+.landing-world .sw-route { display: none; }
 .header { z-index: 70; }
 body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display: none; }
 
@@ -611,11 +611,11 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
   .landing-world .sw-copylayer::before { width: 100%; height: 65%; top: auto; bottom: 0; background: linear-gradient(0deg,#160f0bf5 12%,#160f0bbf 50%,transparent 100%); }
   .landing-world .sw-scene__still,
   .landing-world .sw-scene__video { object-fit: cover; object-position: center 46%; }
-  .landing-world .sw-copy { bottom: calc(72px + env(safe-area-inset-bottom)); width: auto; padding-right: 54px; }
+  .landing-world .sw-copy { bottom: calc(118px + env(safe-area-inset-bottom)); width: auto; padding-right: 54px; }
   .landing-world .sw-copy__eyebrow { font-size: .7rem; }
   .landing-world .sw-copy__title { font-size: clamp(1.85rem,9vw,2.55rem); }
   .landing-world .sw-copy__body { max-width: 28ch; font-size: .98rem; }
-  .landing-world .sw-hint { display: none; }
+  .landing-world .sw-hint { display: flex; bottom: calc(20px + env(safe-area-inset-bottom)); }
   .floating-chat { right: max(16px,env(safe-area-inset-right)); width: 62px; height: 62px; }
   body:has(.landing-world:not(.is-before):not(.is-exited)) .floating-chat { top: calc(88px + env(safe-area-inset-top)); bottom: auto; }
 }
