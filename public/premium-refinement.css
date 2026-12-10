@@ -7,8 +7,8 @@
   --premium-sand: #f0e8dc;
   --premium-sand-ink: #2a2019;
   --premium-sand-muted: #68594b;
-  --premium-display: "Newsreader", Georgia, serif;
-  --premium-body: "Hanken Grotesk", Arial, sans-serif;
+  --premium-display: "Red Hat Display", Arial, sans-serif;
+  --premium-body: "Red Hat Text", Arial, sans-serif;
   --premium-h1: clamp(42px, 5.7vw, 78px);
   --premium-h2: clamp(34px, 4vw, 58px);
   --premium-h3: clamp(20px, 2vw, 27px);
@@ -35,6 +35,15 @@ footer,
 #recuerdos h2,
 #recuerdos h3,
 footer .brand { font-family: var(--premium-display); }
+
+#recorrido,
+#recorrido button,
+#recorrido input { font-family: var(--premium-body); }
+
+#recorrido h2,
+#recorrido h3,
+#recorrido .spaces-reel__caption strong,
+#recorrido .space-card__copy strong { font-family: var(--premium-display); }
 
 #main-content > section:not(#availability) h2 {
   font-size: var(--premium-h2);
@@ -227,6 +236,25 @@ footer .brand { font-family: var(--premium-display); }
 
 .location-premium__map iframe { display: block; width: 100%; height: 100%; border: 0; }
 .location-premium__map-label { position: absolute; bottom: 14px; left: 14px; padding: 9px 12px; border: 1px solid #fff8; border-radius: 999px; background: #1c1713e6; color: #fff5e8; font: 600 12px/1 var(--premium-body); box-shadow: 0 5px 18px #0003; }
+.location-premium__visual {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1.22;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #66534334;
+  border-radius: 24px;
+  background: #332319;
+  box-shadow: 0 22px 50px #34261c20;
+}
+.location-premium__visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, #140d08d6 100%); }
+.location-premium__visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+.location-premium__visual:hover img { transform: scale(1.035); }
+.location-premium__visual figcaption { position: absolute; right: 24px; bottom: 24px; left: 24px; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 2px 20px; color: #fff7ed; }
+.location-premium__visual figcaption > span { grid-column: 1; color: #ffc07d; font: 700 11px/1.2 var(--premium-body); letter-spacing: .12em; text-transform: uppercase; }
+.location-premium__visual figcaption strong { grid-column: 2; grid-row: 1 / span 2; color: #fff; font: 650 17px/1 var(--premium-body); }
+.location-premium__visual figcaption strong span { font: 650 clamp(58px,6vw,86px)/.78 var(--premium-display); letter-spacing: -.08em; }
+.location-premium__visual figcaption small { grid-column: 1; font: 600 clamp(18px,2vw,25px)/1.1 var(--premium-display); }
 .location-premium__copy { min-width: 0; }
 .premium-eyebrow { margin: 0 0 14px; color: #965c27; font: 700 11px/1.2 var(--premium-body); letter-spacing: .14em; }
 .location-premium__copy h2 { max-width: 13ch; margin: 0 0 17px; color: #261a12; }
@@ -395,7 +423,9 @@ footer .brand { font-family: var(--premium-display); }
   .location-premium { padding: 64px 20px 70px; }
   .location-premium__inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .location-premium__copy { order: 1; }
-  .location-premium__map { order: 2; aspect-ratio: 1.2; border-radius: 15px; }
+  .location-premium__map,
+  .location-premium__visual { order: 2; aspect-ratio: 1.2; border-radius: 15px; }
+  .location-premium__visual figcaption { right: 18px; bottom: 18px; left: 18px; }
   .location-premium__copy h2 { max-width: 12ch; }
   .location-premium__description { margin-bottom: 19px; font-size: 14px; }
   .location-distances { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 0; }
@@ -443,6 +473,223 @@ footer .brand { font-family: var(--premium-display); }
   .floating-chat__label { transition: none; }
   .premium-gallery-grid article:hover,
   .premium-gallery-grid article:hover .experience-visual img { transform: none; }
+}
+
+/* Compact booking: reveal availability only when the guest asks for it. */
+#availability {
+  font-family: var(--premium-body);
+}
+
+#availability h2,
+#availability h3,
+#availability .availability-rate strong {
+  font-family: var(--premium-display);
+}
+
+#availability .availability-heading {
+  align-items: end;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+#availability .availability-heading h2 {
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+
+#availability .availability-heading p {
+  max-width: 46ch;
+}
+
+#availability .availability-booking-grid {
+  display: block;
+  width: min(100%, 920px);
+  margin-inline: auto;
+}
+
+#availability .availability-card {
+  padding: 0;
+  overflow: hidden;
+  border-color: #704b32;
+  border-radius: 22px;
+  background: #21150f;
+  box-shadow: 0 24px 60px #08050338;
+}
+
+.calendar-disclosure {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 86px;
+  padding: 16px 20px;
+  border: 0;
+  background: transparent;
+  color: #fff4e8;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calendar-disclosure:hover {
+  background: #ffffff08;
+}
+
+.calendar-disclosure-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid #f2a65a66;
+  border-radius: 14px;
+  background: #f2a65a14;
+  color: #f2a65a;
+}
+
+.calendar-disclosure-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.calendar-disclosure-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.calendar-disclosure-copy strong {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.calendar-disclosure-copy small {
+  color: #cbbbac;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.calendar-disclosure-action {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #f2a65a;
+  color: #160f0b;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.calendar-disclosure-action::after {
+  content: '\2193';
+  font-size: 16px;
+  transition: transform .24s ease;
+}
+
+.calendar-disclosure[aria-expanded="true"] .calendar-disclosure-action::after {
+  transform: rotate(180deg);
+}
+
+.calendar-panel {
+  padding: 20px;
+  border-top: 1px solid #704b32;
+  background: #fffaf3;
+}
+
+.calendar-panel[hidden] {
+  display: none;
+}
+
+#availability .availability-reservation {
+  display: none;
+  width: min(100%, 680px);
+  margin-inline: auto;
+}
+
+#availability.is-details-open .availability-card {
+  display: none;
+}
+
+#availability.is-details-open .availability-reservation {
+  display: block;
+  animation: booking-in .42s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+#availability.is-details-open .availability-heading {
+  margin-bottom: 18px;
+}
+
+#availability.is-details-open .availability-heading p,
+#availability.is-details-open .availability-rate {
+  display: none;
+}
+
+#availability #reservar .reservation-card {
+  border-radius: 20px;
+}
+
+@keyframes booking-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 720px) {
+  #availability .availability-heading {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  #availability .availability-heading p {
+    font-size: 14px;
+  }
+
+  #availability .availability-rate {
+    width: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .calendar-disclosure {
+    grid-template-columns: 44px minmax(0, 1fr);
+    min-height: 82px;
+    padding: 14px;
+  }
+
+  .calendar-disclosure-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .calendar-disclosure-action {
+    grid-column: 1 / -1;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .calendar-panel {
+    padding: 16px 14px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .calendar-disclosure {
+    gap: 11px;
+  }
+
+  .calendar-disclosure-copy strong {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #availability.is-details-open .availability-reservation {
+    animation: none;
+  }
 }
 
 /* One continuous facts capsule, with stronger pictograms and quieter title. */
@@ -552,8 +799,8 @@ footer .brand { font-family: var(--premium-display); }
   --sw-ink: #fff8ef;
   --sw-ink-soft: #d9c5b3;
   --sw-accent: #f2a65a;
-  --sw-font-display: "Newsreader", Georgia, serif;
-  --sw-font-body: "Hanken Grotesk", sans-serif;
+  --sw-font-display: "Red Hat Display", Arial, sans-serif;
+  --sw-font-body: "Red Hat Text", Arial, sans-serif;
   position: relative;
   margin-top: -50svh;
   background: transparent;

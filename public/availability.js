@@ -86,7 +86,7 @@
   document.querySelector('#calendar-prev').addEventListener('click',()=>{state.month=new Date(state.month.getFullYear(),state.month.getMonth()-1,1);state.arrival='';state.departure='';syncDates();load()});
   document.querySelector('#calendar-next').addEventListener('click',()=>{state.month=new Date(state.month.getFullYear(),state.month.getMonth()+1,1);state.arrival='';state.departure='';syncDates();load()});
   retry.addEventListener('click',load);
-  quote.addEventListener('click',()=>{if(!state.arrival||!state.departure)return;syncDates();document.querySelector('#reservar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  quote.addEventListener('click',()=>{if(!state.arrival||!state.departure)return;syncDates();document.querySelector('#availability').classList.add('is-details-open');requestAnimationFrame(()=>document.querySelector('#reservar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));});
   new MutationObserver(()=>{if(state.loaded){syncDates();render()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   matchMedia('(max-width:720px)').addEventListener('change',load);
   load();

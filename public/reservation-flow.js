@@ -50,8 +50,54 @@
     document.querySelector('#progress-contact').classList.remove('is-active');
     document.querySelector('#progress-stay').classList.add('is-active');
     document.querySelector('#progress-stay').classList.remove('is-complete');
-    document.querySelector('#availability-calendar').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    document.dispatchEvent(new CustomEvent('booking:edit-dates'));
   });
   new MutationObserver(updateSummary).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   sync();
+})();
+
+(() => {
+  const section = document.querySelector('#availability');
+  const card = section?.querySelector('.availability-card');
+  if (!section || !card || card.querySelector('.calendar-disclosure')) return;
+
+  const panel = document.createElement('div');
+  panel.className = 'calendar-panel';
+  panel.id = 'calendar-panel';
+  panel.hidden = true;
+  while (card.firstChild) panel.append(card.firstChild);
+
+  const disclosure = document.createElement('button');
+  disclosure.className = 'calendar-disclosure';
+  disclosure.type = 'button';
+  disclosure.setAttribute('aria-expanded', 'false');
+  disclosure.setAttribute('aria-controls', panel.id);
+  disclosure.innerHTML = `
+    <span class="calendar-disclosure-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M6 3v3M18 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg>
+    </span>
+    <span class="calendar-disclosure-copy">
+      <strong data-es="Elegir fechas" data-en="Choose dates">Elegir fechas</strong>
+      <small data-es="Consulta disponibilidad en segundos" data-en="Check availability in seconds">Consulta disponibilidad en segundos</small>
+    </span>
+    <span class="calendar-disclosure-action" data-es="Ver calendario" data-en="View calendar">Ver calendario</span>`;
+  card.append(disclosure, panel);
+
+  const setOpen = (open, focus = false) => {
+    disclosure.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (open && focus) panel.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
+  };
+
+  disclosure.addEventListener('click', () => {
+    const open = disclosure.getAttribute('aria-expanded') !== 'true';
+    setOpen(open);
+    if (open) panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  });
+
+  document.addEventListener('booking:edit-dates', () => {
+    section.classList.remove('is-details-open');
+    setOpen(true);
+    requestAnimationFrame(() => panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
+  });
 })();

@@ -6,6 +6,8 @@ const money=(n,currency=displayCurrency)=>{const amount=currency==='USD'&&config
 const safeGet=k=>{try{return localStorage.getItem(k)}catch{return null}},safeSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const source=Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].map(k=>[k,new URLSearchParams(location.search).get(k)||'']));
 const form=$('#reservation-form');
+const mapsLabel=$('.footer-location-link [data-es]');
+if(mapsLabel){mapsLabel.dataset.es='Ir a Google Maps';mapsLabel.dataset.en='Open Google Maps';mapsLabel.textContent='Ir a Google Maps';}
 $('#language').onclick=()=>{lang=lang==='es'?'en':'es';safeSet('chalet-language',lang);const button=$('#language');button.classList.remove('is-changing');void button.offsetWidth;button.classList.add('is-changing');button.addEventListener('animationend',()=>button.classList.remove('is-changing'),{once:true});translate()};
 document.querySelectorAll('.currency-option').forEach(button=>button.addEventListener('click',()=>{if(button.disabled)return;displayCurrency=button.dataset.currency;document.querySelectorAll('.currency-option').forEach(b=>{b.classList.toggle('is-active',b===button);b.setAttribute('aria-pressed',String(b===button))});$('#currency-attribution').hidden=displayCurrency!=='USD';renderNightlyPrice();updateQuote()}));
 function toast(msg){const e=$('#toast');e.textContent=msg;e.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.style.display='none',6000)}
