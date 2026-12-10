@@ -245,22 +245,24 @@
   position: absolute;
   top: 13px;
   right: 13px;
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
+  display: inline-flex;
+  width: auto;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
   border: 1px solid #fff7;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #160f0b60;
   color: #fff;
+  font: 600 12px/1 "Hanken Grotesk", sans-serif;
+  letter-spacing: .01em;
   backdrop-filter: blur(8px);
   transition: color .2s ease, background .2s ease, transform .2s ease;
 }
 
-.space-card__open svg { width: 16px; height: 16px; fill: currentColor; }
-
 .space-card:hover .space-card__open {
-  transform: rotate(45deg);
+  transform: translateY(-2px);
   border-color: var(--spaces-accent);
   background: var(--spaces-accent);
   color: #160f0b;
@@ -558,12 +560,7 @@
 }
 
 .space-portal__number {
-  position: absolute;
-  top: 24px;
-  left: 36px;
-  color: #fff7ed;
-  font: 500 13px/1 "Hanken Grotesk", sans-serif;
-  letter-spacing: .14em;
+  display: none;
 }
 
 .space-portal__copy {
@@ -596,20 +593,22 @@
 .space-portal__play {
   position: absolute;
   right: 24px;
-  bottom: 24px;
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
+  top: 24px;
+  display: inline-flex;
+  width: auto;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
   border: 1px solid #fff9;
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--spaces-accent);
   color: #160f0b;
+  font: 600 12px/1 "Hanken Grotesk", sans-serif;
   transition: transform .24s ease;
 }
 
 .space-portal:hover .space-portal__play { transform: translateX(2px) scale(1.04); }
-.space-portal__play svg { width: 17px; fill: currentColor; }
 
 .spaces-directory {
   display: grid;
@@ -618,7 +617,7 @@
 
 .spaces-directory .space-card {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) 46px;
+  grid-template-columns: 72px minmax(0, 1fr) 118px;
   align-items: center;
   min-height: 94px;
   overflow: visible;
@@ -678,8 +677,9 @@
 
 .spaces-directory .space-card__open {
   position: static;
-  width: 42px;
-  height: 42px;
+  width: auto;
+  min-height: 38px;
+  padding-inline: 14px;
   justify-self: end;
   border-color: #f2a65a66;
   background: transparent;
@@ -780,24 +780,29 @@
   .spaces-directory .space-card__copy {
     position: absolute;
     z-index: 1;
-    right: 24px;
-    bottom: 30px;
-    left: 22px;
+    right: 20px;
+    bottom: 26px;
+    left: 20px;
     display: grid;
     gap: 5px;
     padding: 0;
   }
   .spaces-directory .space-card__copy strong,
-  .spaces-directory .space-card--barbecue .space-card__copy strong { font-size: clamp(29px, 8vw, 38px); }
-  .spaces-directory .space-card__copy small { color: #f5e9de; font-size: 13px; }
+  .spaces-directory .space-card--barbecue .space-card__copy strong { font-size: clamp(28px, 7.6vw, 35px); line-height: .98; }
+  .spaces-directory .space-card__copy small { margin-top: 2px; color: #f5e9de; font-size: 13px; }
   .spaces-directory .space-card__open {
     position: absolute;
     z-index: 2;
-    top: 14px;
-    right: 14px;
-    width: 44px;
-    height: 44px;
-    background: #160f0b7a;
+    top: 16px;
+    right: 16px;
+    width: auto;
+    height: auto;
+    min-height: 40px;
+    padding-inline: 15px;
+    border-color: #f2a65ab8;
+    background: #160f0bc7;
+    color: #fff8f1;
+    font-size: 12px;
   }
 }
 
