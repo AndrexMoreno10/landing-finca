@@ -57,3 +57,11 @@ mountScrollWorld(document.getElementById('recorrido'), {
   ],
   connectors: []
 });
+
+document.querySelector('.hero-tour-cta')?.addEventListener('click', event => {
+  event.preventDefault();
+  const journey = document.getElementById('recorrido');
+  if (!journey) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: journey.offsetTop, behavior: reduce ? 'auto' : 'smooth' });
+});

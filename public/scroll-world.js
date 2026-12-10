@@ -176,7 +176,7 @@ function mountScrollWorld(container, config) {
   // (where the copy peaks) and moves quicker near the seams. L=0 linear, L=1 full
   // mid-scene pause. f(0)=0, f(1)=1 always, so seam frames are untouched.
   const lingerEase = (x, L) => { L = clamp(L); const c = x - 0.5; return (1 - L) * x + L * (4 * c * c * c + 0.5); };
-  let vh = window.innerHeight, stageX = 0, totalW = 0, activeIndex = -1, ticking = false;
+  let vh = window.innerHeight, stageX = 0, totalW = 0, trackTop = 0, activeIndex = -1, ticking = false;
   let laidOutW = window.innerWidth;   // width the current layout was computed at (see onResize)
 
   function layout() {
@@ -187,12 +187,13 @@ function mountScrollWorld(container, config) {
     SEGMENTS.forEach(s => { s.start = off * vh; off += s.w; s.end = off * vh; });
     totalW = off;
     track.style.height = (totalW * vh + vh) + 'px';   // +1vh so the last flight completes
+    trackTop = track.getBoundingClientRect().top + (window.scrollY || window.pageYOffset);
     read();
   }
 
   function jumpTo(i) {
     const seg = SECTIONS[i]._seg;
-    window.scrollTo({ top: seg.start + (seg.end - seg.start) * 0.5, behavior: reduce ? 'auto' : 'smooth' });
+    window.scrollTo({ top: trackTop + seg.start + (seg.end - seg.start) * 0.5, behavior: reduce ? 'auto' : 'smooth' });
   }
 
   function loadClip(s) {
@@ -220,9 +221,11 @@ function mountScrollWorld(container, config) {
   }
 
   function read() {
-    const y = window.scrollY || window.pageYOffset;
+    const y = (window.scrollY || window.pageYOffset) - trackTop;
     const fade = CROSSFADE * vh;
+    const before = y < -1;
     const exited = y > totalW * vh + vh * 0.35;
+    container.classList.toggle('is-before', before);
     container.classList.toggle('is-exited', exited);
     let ci = 0;
     for (let i = 0; i < NSEG; i++) if (y >= SEGMENTS[i].start) ci = i;
@@ -416,7 +419,7 @@ function injectCSS() {
   @keyframes sw-wheel{0%{opacity:0;top:6px}40%{opacity:1}100%{opacity:0;top:17px}}
   .sw-track{position:relative;z-index:1;width:100%;pointer-events:none;}
   .sw-root :is(.sw-sky,.sw-scrollbar,.sw-topbar,.sw-stage,.sw-copylayer,.sw-route,.sw-hint){transition:opacity .28s ease,visibility 0s linear .28s;}
-  .sw-root.is-exited :is(.sw-sky,.sw-scrollbar,.sw-topbar,.sw-stage,.sw-copylayer,.sw-route,.sw-hint){opacity:0!important;visibility:hidden;pointer-events:none;}
+  .sw-root:is(.is-before,.is-exited) :is(.sw-sky,.sw-scrollbar,.sw-topbar,.sw-stage,.sw-copylayer,.sw-route,.sw-hint){opacity:0!important;visibility:hidden;pointer-events:none;}
   @media (max-width:860px){
     .sw-nav{display:none;}
     .sw-copylayer::before{width:100%;height:60%;top:auto;bottom:0;background:linear-gradient(0deg,var(--sw-bg) 8%,color-mix(in srgb,var(--sw-bg) 70%,transparent) 46%,transparent 100%);}

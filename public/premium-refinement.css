@@ -545,8 +545,8 @@ footer .brand { font-family: var(--premium-display); }
   .hero-content .hero-tour-cta { transition: none; }
 }
 
-/* Scroll World is the landing hero: the original carousel remains only as a no-JS fallback. */
-.hero--legacy { display: none; }
+/* The photographic home opens the page; the scroll journey begins immediately after it. */
+.hero--legacy { display: block; }
 .landing-world {
   --sw-bg: #160f0b;
   --sw-ink: #fff8ef;
@@ -572,7 +572,7 @@ footer .brand { font-family: var(--premium-display); }
 .landing-world .sw-copy__tags { display: none; }
 .landing-world .sw-route { top: 54%; }
 .header { z-index: 70; }
-body:has(.landing-world:not(.is-exited)) .mobile-book { display: none; }
+body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display: none; }
 
 /* WhatsApp is the single persistent action during the tour. */
 .floating-chat {
@@ -609,7 +609,7 @@ body:has(.landing-world:not(.is-exited)) .mobile-book { display: none; }
   .landing-world .sw-copy__body { max-width: 28ch; font-size: .98rem; }
   .landing-world .sw-hint { display: none; }
   .floating-chat { right: max(16px,env(safe-area-inset-right)); width: 62px; height: 62px; }
-  body:has(.landing-world:not(.is-exited)) .floating-chat { top: calc(88px + env(safe-area-inset-top)); bottom: auto; }
+  body:has(.landing-world:not(.is-before):not(.is-exited)) .floating-chat { top: calc(88px + env(safe-area-inset-top)); bottom: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-chat::before { animation: none; }
