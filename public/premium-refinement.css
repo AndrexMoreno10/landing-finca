@@ -508,7 +508,7 @@ footer .brand { font-family: var(--premium-display); }
 }
 
 #availability .availability-card {
-  padding: 0;
+  padding: 8px;
   overflow: hidden;
   border-color: #704b32;
   border-radius: 22px;
@@ -597,7 +597,8 @@ footer .brand { font-family: var(--premium-display); }
 
 .calendar-panel {
   padding: 20px;
-  border-top: 1px solid #704b32;
+  border: 0;
+  border-radius: 14px;
   background: #fffaf3;
 }
 
@@ -1202,7 +1203,6 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
   border-color: #98613a;
   border-radius: 15px;
   background: linear-gradient(135deg, #3a2519, #2a1b13);
-  box-shadow: inset 4px 0 0 #e78f3e;
 }
 
 #availability #stay-fields .stay-dates-summary > div {
@@ -1345,7 +1345,7 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
 }
 
 #availability .reservation-card .quote-toolbar .currency-option.is-active small {
-  color: #5d3218;
+  color: #3a1f0f;
 }
 
 #availability .reservation-card .quote {
