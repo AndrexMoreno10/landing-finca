@@ -676,6 +676,7 @@ footer .brand { font-family: var(--premium-display); }
   .calendar-panel {
     padding: 16px 14px 18px;
   }
+
 }
 
 @media (max-width: 380px) {
@@ -1274,6 +1275,7 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
 }
 
 #availability .guest-counter button {
+  flex: 0 0 40px;
   width: 40px;
   height: 40px;
   border-color: #9b6d48;
@@ -1485,10 +1487,45 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
   }
 }
 
+@media (max-width: 720px) {
+  .calendar-panel .date-step-arrow.stay-summary {
+    padding: 11px 14px;
+    border-color: #9b5b2f;
+    background: #4a2d1d;
+    color: #fff4e8;
+    font-size: 14px;
+    font-weight: 750;
+  }
+
+  .calendar-panel .calendar-selection {
+    margin: 0;
+    padding: 20px 0 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .calendar-panel .calendar-selection #calendar-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .calendar-panel .calendar-selection .button {
+    width: 100%;
+    min-height: 58px;
+    font-size: 16px;
+  }
+}
+
 /* Confirmed stay controls and travel times inside the moving facts rail. */
 #availability #stay-fields .stay-dates-summary strong.has-selected-dates {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
   align-items: center;
   gap: 12px;
 }
@@ -1513,29 +1550,32 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
 }
 
 #availability .range-arrow {
-  width: 24px;
-  height: 24px;
-  color: #c69266;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border: 1px solid #d98a47;
+  border-radius: 50%;
+  background: #f2a35a;
+  color: #2a180f;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+  box-shadow: 0 6px 16px #09050342;
 }
 
 #availability .guest-confirm {
   display: inline-flex;
-  min-width: 98px;
+  width: 40px;
+  min-width: 40px;
   height: 40px;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 0 12px;
+  padding: 0;
   border: 1px solid #9b6d48;
-  border-radius: 10px;
-  background: #fff7ed;
-  color: #5d3218;
-  font-size: 11px;
-  font-weight: 750;
+  border-radius: 50%;
+  background: #3a2519;
+  color: #fff4e6;
   transition: background-color .18s, border-color .18s, color .18s, transform .18s;
 }
 
@@ -1560,12 +1600,25 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
   color: #fff;
 }
 
+#availability .guest-confirm span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 #experiencias .experience-stats > .experience-route-stat {
   display: flex;
-  min-width: 164px;
+  flex: 0 0 210px;
+  width: 210px;
+  min-width: 210px;
+  min-height: 68px;
   grid-template-columns: none;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  padding-inline: 16px;
   border-left: 1px solid #f2a65a2e;
 }
 
@@ -1583,17 +1636,18 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
 }
 
 #experiencias .experience-route-stat > span {
-  max-width: 13ch;
+  max-width: none;
   color: #f1e5da;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 @media (max-width: 560px) {
   #availability #stay-fields .stay-dates-summary strong.has-selected-dates {
-    grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
-    gap: 7px;
+    grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+    gap: 8px;
   }
 
   #availability .range-date b {
@@ -1601,21 +1655,9 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
   }
 
   #availability .range-arrow {
-    width: 20px;
-    height: 20px;
+    width: 30px;
+    height: 30px;
+    padding: 7px;
   }
 
-  #availability .guest-confirm {
-    min-width: 40px;
-    width: 40px;
-    padding: 0;
-  }
-
-  #availability .guest-confirm span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }
