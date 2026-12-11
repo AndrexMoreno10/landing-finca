@@ -17,6 +17,12 @@
   const visibleMonths=()=>1;
   function syncDates(){
     const value=state.arrival&&state.departure?`${summaryDate(state.arrival)} → ${summaryDate(state.departure)}`:state.arrival?`${summaryDate(state.arrival)} · ${t('Ahora elige la salida','Now choose check-out')}`:t('Elige llegada y salida en el calendario','Choose check-in and check-out in the calendar');
+    const duration=document.querySelector('[data-stay-duration]');
+    if(duration){
+      const complete=Boolean(state.arrival&&state.departure);
+      if(complete){const nights=Math.round((fromKey(state.departure)-fromKey(state.arrival))/86400000);duration.dataset.es=`${nights+1} días · ${nights} noches`;duration.dataset.en=`${nights+1} days · ${nights} nights`;duration.textContent=t(duration.dataset.es,duration.dataset.en);}
+      duration.hidden=!complete;
+    }
     document.querySelectorAll('[data-selected-range]').forEach(el=>{
       const complete=Boolean(state.arrival&&state.departure);
       if(complete&&el.closest('.stay-dates-summary')){
@@ -71,7 +77,6 @@
     departureValue.textContent=state.departure?dateLabel(state.departure):t('Selecciona salida','Choose departure');
     stepMiddle.textContent='\u2192';
     stepMiddle.classList.remove('stay-summary');
-    if(state.arrival&&state.departure){const nights=Math.round((fromKey(state.departure)-fromKey(state.arrival))/86400000);stepMiddle.textContent=t(`${nights+1} días \u00b7 ${nights} noches`,`${nights+1} days \u00b7 ${nights} nights`);stepMiddle.classList.add('stay-summary');}
     arrivalStep.classList.toggle('is-current',!state.arrival);
     arrivalStep.classList.toggle('is-complete',Boolean(state.arrival));
     departureStep.classList.toggle('is-current',Boolean(state.arrival&&!state.departure));

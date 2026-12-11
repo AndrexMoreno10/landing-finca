@@ -1564,6 +1564,30 @@ body:has(.landing-world:not(.is-before):not(.is-exited)) .mobile-book { display:
   box-shadow: 0 6px 16px #09050342;
 }
 
+#availability .stay-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+#availability .stay-meta > span:not([hidden]) {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid #8c5d3d;
+  border-radius: 8px;
+  background: #352219;
+  color: #ffd39c;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+#availability .quote .stay-duration {
+  display: none;
+}
+
 #availability .guest-confirm {
   display: inline-flex;
   width: 40px;

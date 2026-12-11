@@ -1,15 +1,17 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let lang='es',config=null,lastQuote=null,displayCurrency='COP';
-let exchangeRateRequest=null;
+let lang='es',config=null,lastQuote=null;
 const t=(es,en)=>lang==='es'?es:en;
-const money=(n,currency=displayCurrency)=>{const amount=currency==='USD'&&config?.fx?n/config.fx.rate:n,locale=lang==='es'?'es-CO':'en-US';return new Intl.NumberFormat(locale,{style:'currency',currency:currency==='USD'&&config?.fx?'USD':'COP',currencyDisplay:'narrowSymbol',maximumFractionDigits:0}).format(amount)+(currency==='COP'?' COP':' USD');};
+const money=n=>new Intl.NumberFormat(lang==='es'?'es-CO':'en-US',{style:'currency',currency:'COP',currencyDisplay:'narrowSymbol',maximumFractionDigits:0}).format(n)+' COP';
 const safeGet=k=>{try{return localStorage.getItem(k)}catch{return null}},safeSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const source=Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].map(k=>[k,new URLSearchParams(location.search).get(k)||'']));
 const form=$('#reservation-form');
 const mapsLabel=$('.footer-location-link [data-es]');
 if(mapsLabel){mapsLabel.dataset.es='Ir a Google Maps';mapsLabel.dataset.en='Open Google Maps';mapsLabel.textContent='Ir a Google Maps';}
 $('#language').onclick=()=>{lang=lang==='es'?'en':'es';safeSet('chalet-language',lang);const button=$('#language');button.classList.remove('is-changing');void button.offsetWidth;button.classList.add('is-changing');button.addEventListener('animationend',()=>button.classList.remove('is-changing'),{once:true});translate()};
-document.querySelectorAll('.currency-option').forEach(button=>button.addEventListener('click',()=>{if(button.disabled)return;displayCurrency=button.dataset.currency;document.querySelectorAll('.currency-option').forEach(b=>{b.classList.toggle('is-active',b===button);b.setAttribute('aria-pressed',String(b===button))});$('#currency-attribution').hidden=displayCurrency!=='USD';renderNightlyPrice();updateQuote()}));
+const quoteToolbarLabel=$('.quote-toolbar > span');
+if(quoteToolbarLabel){quoteToolbarLabel.dataset.es='Valores en pesos colombianos (COP)';quoteToolbarLabel.dataset.en='Prices in Colombian pesos (COP)';quoteToolbarLabel.textContent=t(quoteToolbarLabel.dataset.es,quoteToolbarLabel.dataset.en);}
+$('#currency-switch')?.remove();
+$('#currency-attribution')?.remove();
 function toast(msg){const e=$('#toast');e.textContent=msg;e.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.style.display='none',6000)}
 function modal(content){$('#modal-content').replaceChildren();if(typeof content==='string')$('#modal-content').innerHTML=content;else $('#modal-content').append(content);$('#modal').showModal()}
 $('#close-modal').onclick=()=>$('#modal').close();$('#modal').onclick=e=>{if(e.target===$('#modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}};
@@ -27,6 +29,11 @@ for (const f of [form]) {
   }
   guests.value = '1';
   const guestCounter = f.querySelector('.guest-counter');
+  const staySummary = f.querySelector('.stay-dates-summary > div');
+  const stayMeta = document.createElement('span');
+  stayMeta.className = 'stay-meta';
+  stayMeta.innerHTML = '<span data-stay-duration hidden></span><span data-stay-guests hidden></span>';
+  staySummary?.append(stayMeta);
   const guestConfirm = document.createElement('button');
   guestConfirm.type = 'button';
   guestConfirm.className = 'guest-confirm';
@@ -41,6 +48,14 @@ for (const f of [form]) {
     f.dataset.guestsConfirmed = String(confirmed);
     guestConfirm.classList.toggle('is-confirmed', confirmed);
     guestConfirm.setAttribute('aria-pressed', String(confirmed));
+    const guestSummary = f.querySelector('[data-stay-guests]');
+    if (guestSummary) {
+      const count = Number(guests.value);
+      guestSummary.dataset.es = `${count} ${count === 1 ? 'huésped' : 'huéspedes'}`;
+      guestSummary.dataset.en = `${count} ${count === 1 ? 'guest' : 'guests'}`;
+      guestSummary.textContent = t(guestSummary.dataset.es, guestSummary.dataset.en);
+      guestSummary.hidden = !confirmed;
+    }
     f.dispatchEvent(new CustomEvent('guestconfirmationchange', { bubbles: true }));
   };
   f.elements.arrival.min = dateNow();
@@ -72,10 +87,10 @@ for (const f of [form]) {
   syncGuestCounter();
 }
 function getQuote(){const a=form.elements.arrival.value,d=form.elements.departure.value,g=Number(form.elements.guests.value);if(!a||!d)return null;const nights=(Date.parse(d)-Date.parse(a))/86400000;if(a<dateNow()||nights<1||nights>90||g<1||g>26)throw Error(t('Elige fechas futuras, entre 1 y 90 noches.','Choose future dates, between 1 and 90 nights.'));if(config?.blocks.some(b=>a<b.departure&&d>b.arrival))throw Error(t('Estas fechas no están disponibles. Prueba otro rango.','These dates are unavailable. Try another date range.'));return {arrival:a,departure:d,guests:g,nights,total:nights*1500000+(config?.cleaning||0)};}
-function updateQuote(){lastQuote=null;const e=$('#quote');try{const q=getQuote();if(!q){e.textContent=t('Selecciona tus fechas para ver el total de tu estadía.','Choose your dates to see your stay total.');return;}lastQuote=q;const days=q.nights+1;e.innerHTML=`<div class="stay-duration"><span>${days} ${t(days===1?'día':'días',days===1?'day':'days')}</span><i aria-hidden="true">·</i><span>${q.nights} ${t(q.nights===1?'noche':'noches',q.nights===1?'night':'nights')}</span></div><div class="quote-line"><span>${money(1500000)} × ${q.nights} ${t('noches','nights')}</span><span>${money(q.nights*1500000)}</span></div>${config?.cleaning?`<div class="quote-line"><span>${t('Aseo','Cleaning')}</span><span>${money(config.cleaning)}</span></div>`:''}<div class="quote-total"><span><b>${t('Total estimado','Estimated total')}</b><small>${t('por toda la estadía','for the full stay')}</small></span><strong>${money(q.total)}</strong></div>${displayCurrency==='USD'?`<small>${t('Valor orientativo. El cobro se confirma en COP.','Indicative amount. Final charge is confirmed in COP.')}</small>`:''}<small>${t('Sujeto a confirmación de disponibilidad y tarifa.','Subject to availability and rate confirmation.')}</small>`;}catch(err){e.textContent=err.message;}}
+function updateQuote(){lastQuote=null;const e=$('#quote');try{const q=getQuote();if(!q){e.textContent=t('Selecciona tus fechas para ver el total de tu estadía.','Choose your dates to see your stay total.');return;}lastQuote=q;const days=q.nights+1;e.innerHTML=`<div class="stay-duration"><span>${days} ${t(days===1?'día':'días',days===1?'day':'days')}</span><i aria-hidden="true">·</i><span>${q.nights} ${t(q.nights===1?'noche':'noches',q.nights===1?'night':'nights')}</span></div><div class="quote-line"><span>${money(1500000)} × ${q.nights} ${t('noches','nights')}</span><span>${money(q.nights*1500000)}</span></div>${config?.cleaning?`<div class="quote-line"><span>${t('Aseo','Cleaning')}</span><span>${money(config.cleaning)}</span></div>`:''}<div class="quote-total"><span><b>${t('Total estimado','Estimated total')}</b><small>${t('por toda la estadía','for the full stay')}</small></span><strong>${money(q.total)}</strong></div><small>${t('Sujeto a confirmación de disponibilidad y tarifa.','Subject to availability and rate confirmation.')}</small>`;}catch(err){e.textContent=err.message;}}
 form.addEventListener('input',updateQuote);
 async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const j=await r.json();if(!r.ok)throw Error(j.error||t('No pudimos completar la solicitud.','We couldn’t complete your request.'));return j;}
-function waLink(q,id){const amount=q?`${money(q.total,'COP')}${config?.fx?` · ${t('aprox.','approx.')} ${money(q.total,'USD')}`:''}`:'';const msg=t('Hola, quiero consultar disponibilidad para el Chalet Giraldo.','Hello, I’d like to check availability at Chalet Giraldo.')+(q?`\n${t('Llegada','Check-in')}: ${q.arrival} ${t('desde las 2:00 p. m. (sujeto a preparación)','from 2:00 p.m. (subject to preparation)')}\n${t('Salida','Check-out')}: ${q.departure} (12:00 p. m.)\n${t('Personas','Guests')}: ${q.guests}\n${t('Total estimado en COP','Estimated total in COP')}: ${amount}`:'')+(id?`\n${t('Solicitud','Request')}: ${id}`:'');return 'https://wa.me/'+config.whatsapp+'?text='+encodeURIComponent(msg)}
+function waLink(q,id){const amount=q?money(q.total):'';const msg=t('Hola, quiero consultar disponibilidad para el Chalet Giraldo.','Hello, I’d like to check availability at Chalet Giraldo.')+(q?`\n${t('Llegada','Check-in')}: ${q.arrival} ${t('desde las 2:00 p. m. (sujeto a preparación)','from 2:00 p.m. (subject to preparation)')}\n${t('Salida','Check-out')}: ${q.departure} (12:00 p. m.)\n${t('Personas','Guests')}: ${q.guests}\n${t('Total estimado en COP','Estimated total in COP')}: ${amount}`:'')+(id?`\n${t('Solicitud','Request')}: ${id}`:'');return 'https://wa.me/'+config.whatsapp+'?text='+encodeURIComponent(msg)}
 function whatsapp(q,id){if(!config?.whatsapp){toast(t('El contacto por WhatsApp estará disponible pronto. Puedes dejar tu solicitud en el formulario.','WhatsApp contact will be available soon. You can submit your request using the form.'));$('#reservar').scrollIntoView();return;}track('Contact',{content_name:'WhatsApp',...(q?{value:q.total,currency:'COP'}:{})});window.open(waLink(q,id),'_blank','noopener');}
 $('#quote-whatsapp').onclick=()=>{try{const q=getQuote();if(!q)throw Error(t('Selecciona llegada y salida.','Select check-in and check-out.'));whatsapp(q)}catch(e){toast(e.message)}};
 $('#floating-whatsapp').onclick=e=>{e.preventDefault();whatsapp(lastQuote)};
@@ -88,12 +103,11 @@ $('#privacy').onclick=()=>modal(`<h3>${t('Tus datos y tu solicitud','Your detail
 function track(name,data={}){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:name,...data});if(window.fbq&&safeGet('marketing-consent')==='yes')window.fbq('track',name,data);}
 function enablePixel(){if(!config?.pixel||window.fbq)return;const n=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.queue=[];n.loaded=true;n.version='2.0';window.fbq=n;const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(s);n('init',config.pixel);n('track','PageView');}
 $('#accept-marketing').onclick=()=>{safeSet('marketing-consent','yes');$('#cookie-banner').hidden=true;enablePixel()};$('#decline-marketing').onclick=()=>{safeSet('marketing-consent','no');$('#cookie-banner').hidden=true};
-function renderNightlyPrice(){const formatted=money(1500000),amount=formatted.replace(/\s+(COP|USD)$/,''),price=$('#availability-nightly-price'),unit=document.createElement('span');unit.className='price-currency';unit.textContent=displayCurrency;price.replaceChildren(document.createTextNode(amount+' '),unit);$('#mobile-price-amount').textContent=formatted;const group=$('#currency-switch');if(group)group.setAttribute('aria-label',t('Moneda de cotización','Quote currency'));}
-function showConfig(){const usd=$('[data-currency="USD"]'),rateMissing=!config?.fx;usd.disabled=rateMissing;usd.title=rateMissing?t('Cargando la tasa de cambio para USD.','Loading USD exchange rate.') : '';$('#currency-attribution').hidden=displayCurrency!=='USD'||rateMissing;document.querySelectorAll('.currency-option').forEach(b=>{b.classList.toggle('is-active',b.dataset.currency===displayCurrency);b.setAttribute('aria-pressed',String(b.dataset.currency===displayCurrency))});renderNightlyPrice();if(config?.fx)$('#availability-nightly-price').title=`${config.fx.source} · ${config.fx.updated}`;if(config.marketplace){$('#marketplace').hidden=false;$('#marketplace').href=config.marketplace}if(config.pixel){if(safeGet('marketing-consent')==='yes')enablePixel();else if(!safeGet('marketing-consent'))$('#cookie-banner').hidden=false;}}
-function loadBrowserExchangeRate(){if(config?.fx||exchangeRateRequest)return exchangeRateRequest;const usd=$('[data-currency="USD"]');usd.title=t('Cargando la tasa de cambio para USD.','Loading USD exchange rate.');exchangeRateRequest=fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Exchange rate unavailable');return response.json()}).then(data=>{const rate=Number(data?.rates?.COP);if(data?.result!=='success'||!Number.isFinite(rate)||rate<=0)throw Error('Exchange rate unavailable');config={...config,fx:{rate,source:'ExchangeRate-API',updated:data.time_last_update_utc}};showConfig();updateQuote()}).catch(()=>{usd.disabled=true;usd.title=t('No se pudo cargar la tasa para USD. Intenta más tarde.','Could not load the USD rate. Try again later.')}).finally(()=>{exchangeRateRequest=null});return exchangeRateRequest;}
+function renderNightlyPrice(){const formatted=money(1500000),amount=formatted.replace(/\s+COP$/,''),price=$('#availability-nightly-price'),unit=document.createElement('span');unit.className='price-currency';unit.textContent='COP';price.replaceChildren(document.createTextNode(amount+' '),unit);$('#mobile-price-amount').textContent=formatted;}
+function showConfig(){renderNightlyPrice();if(config.marketplace){$('#marketplace').hidden=false;$('#marketplace').href=config.marketplace}if(config.pixel){if(safeGet('marketing-consent')==='yes')enablePixel();else if(!safeGet('marketing-consent'))$('#cookie-banner').hidden=false;}}
 function translate(){document.documentElement.lang=lang;$$(`[data-${lang}]`).forEach(element=>{element.innerHTML=element.getAttribute(`data-${lang}`)});$$(`[data-aria-${lang}]`).forEach(element=>element.setAttribute('aria-label',element.getAttribute(`data-aria-${lang}`)));$$('img[data-alt-es],img[data-alt-en]').forEach(image=>{const value=image.getAttribute(`data-alt-${lang}`);if(value)image.alt=value});$('#language').setAttribute('aria-label',t('Cambiar a inglés','Switch to Spanish'));renderNightlyPrice();updateQuote();}
 $('#year').textContent=new Date().getFullYear();lang=safeGet('chalet-language')==='en'?'en':'es';translate();
-api('/api/config').then(c=>{config=c;showConfig();updateQuote();if(!c.fx)loadBrowserExchangeRate()}).catch(()=>{toast(t('No pudimos conectar con el servidor. Recarga para enviar solicitudes.','Could not connect to the server. Reload to send requests.'));});
+api('/api/config').then(c=>{config=c;showConfig();updateQuote()}).catch(()=>{toast(t('No pudimos conectar con el servidor. Recarga para enviar solicitudes.','Could not connect to the server. Reload to send requests.'));});
 // Keep the photographic home and the video journey together before booking.
 // The source sections stay independent so existing links keep their IDs.
 document.addEventListener('DOMContentLoaded', () => {
